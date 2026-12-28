@@ -25,26 +25,6 @@ interface Project {
 
 const projects: Project[] = [
     {
-        title: 'AI-Powered E-Commerce Platform',
-        icon: '🛒',
-        category: 'Personal',
-        featured: true,
-        tech: [
-            'Next.js',
-            'TypeScript',
-            'Tailwind CSS',
-            'PostgreSQL',
-            'Drizzle ORM',
-            'Neon',
-            'TanStack Query',
-            'React Hook Form'
-        ],
-        description:
-            'Full-stack e-commerce platform with role-based access for customers, vendors, and admins. Includes secure authentication, product management, shopping cart, checkout, COD orders, and vendor approval workflows.',
-        liveLink: 'https://ai-powered-ecommerce-ten.vercel.app/user',
-        githubLink: 'https://github.com/ahmadrazanawab/ai-powered-ecommerce',
-    },
-    {
         title: 'College Event Management System',
         icon: '🎓',
         category: 'Personal',
