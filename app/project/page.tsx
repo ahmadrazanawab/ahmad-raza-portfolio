@@ -25,6 +25,26 @@ interface Project {
 
 const projects: Project[] = [
     {
+        title: 'AI-Powered E-Commerce Platform',
+        icon: '🛒',
+        category: 'Personal',
+        featured: true,
+        tech: [
+            'Next.js',
+            'TypeScript',
+            'Tailwind CSS',
+            'PostgreSQL',
+            'Drizzle ORM',
+            'Neon',
+            'TanStack Query',
+            'React Hook Form'
+        ],
+        description:
+            'Full-stack e-commerce platform with role-based access for customers, vendors, and admins. Includes secure authentication, product management, shopping cart, checkout, COD orders, and vendor approval workflows.',
+        liveLink: 'https://ai-powered-ecommerce-ten.vercel.app/user',
+        githubLink: 'https://github.com/ahmadrazanawab/ai-powered-ecommerce',
+    },
+    {
         title: 'College Event Management System',
         icon: '🎓',
         category: 'Personal',
@@ -167,8 +187,8 @@ export default function ProjectsSection() {
                             key={category}
                             onClick={() => setSelectedCategory(category)}
                             className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 border-2 ${selectedCategory === category
-                                    ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                                ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                                 }`}
                         >
                             {category}
