@@ -167,8 +167,8 @@ export default function ProjectsSection() {
                             key={category}
                             onClick={() => setSelectedCategory(category)}
                             className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 border-2 ${selectedCategory === category
-                                    ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
-                                    : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                                ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
+                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                                 }`}
                         >
                             {category}
