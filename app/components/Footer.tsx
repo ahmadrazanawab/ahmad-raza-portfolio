@@ -32,7 +32,7 @@ const Footer = () => {
                                     href="tel:+919123456789"
                                     className="transition-colors hover:text-[#d3f36b]"
                                 >
-                                    +91 7870752899
+                                    +91 9185252899
                                 </a>
                             </p>
                         </address>
@@ -51,6 +51,9 @@ const Footer = () => {
                             </li>
                             <li>
                                 <Link href="/contact" className="transition-colors hover:text-[#d3f36b]">Contact</Link>
+                            </li>
+                             <li>
+                                <Link href="/ahmad-admin/overview" className="transition-colors hover:text-[#d3f36b]">Admin Dashboard</Link>
                             </li>
                         </ul>
                     </nav>
