@@ -23,20 +23,20 @@ export default function AboutPage() {
     };
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-[#f7f8f4]">
             {/* Hero Section */}
-            <section className="relative bg-gradient-to-br mt-10 from-slate-50 via-white to-teal-50/30 pt-20 pb-4 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-6xl mx-auto">
+            <section className="relative overflow-hidden bg-[#f7f8f4] px-4 pb-8 pt-28 sm:px-6 sm:pb-10 sm:pt-32 lg:px-8">
+                <div className="mx-auto max-w-6xl">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                         className="text-center"
                     >
-                        <h1 className="text-2xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-2">
+                        <h1 className="mb-3 text-3xl font-semibold tracking-tight text-[#172a24] sm:text-5xl lg:text-6xl">
                             Full Stack Developer
                         </h1>
-                        <p className="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                        <p className="mx-auto max-w-3xl text-base leading-7 text-[#68766d] sm:text-lg">
                             Crafting scalable web applications with modern technologies and a passion for clean, efficient code
                         </p>
                     </motion.div>
@@ -44,22 +44,22 @@ export default function AboutPage() {
             </section>
 
             {/* Main Content */}
-            <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8">
-                <div className="max-w-6xl mx-auto">
+            <section className="px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+                <div className="mx-auto max-w-6xl">
                     <motion.div
                         variants={containerVariants}
                         initial="hidden"
                         animate="visible"
-                        className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12"
+                        className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10"
                     >
                         {/* Left Column - About */}
-                        <motion.div variants={itemVariants} className="lg:col-span-2 space-y-8">
+                        <motion.div variants={itemVariants} className="space-y-8 lg:col-span-2">
                             <div>
-                                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-6">
+                                <h2 className="mb-6 text-2xl font-semibold tracking-tight text-[#20372d] sm:text-3xl">
                                     About Me
                                 </h2>
 
-                                <div className="space-y-4 text-gray-700 leading-relaxed">
+                                <div className="space-y-4 leading-7 text-[#59675e]">
                                     <p className="text-base sm:text-lg">
                                         I&apos;m a{" "}
                                         <span className="font-semibold text-cyan-700">
@@ -113,46 +113,46 @@ export default function AboutPage() {
 
                             {/* Technical Expertise */}
                             <div>
-                                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Technical Expertise</h3>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                    <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6">
-                                        <h4 className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-4">Frontend</h4>
+                                <h3 className="mb-6 text-xl font-semibold tracking-tight text-[#20372d] sm:text-2xl">Technical Expertise</h3>
+                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                    <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
+                                        <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#52745e]">Frontend</h4>
                                         <div className="flex flex-wrap gap-2">
                                             {["React.js", "Next.js", "TypeScript", "TailwindCSS", "Framer Motion"].map((skill) => (
-                                                <span key={skill} className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 font-medium">
+                                                <span key={skill} className="rounded-lg border border-[#e5e9e2] bg-[#f8faf6] px-3 py-1.5 text-xs font-medium text-[#59675e] sm:text-sm">
                                                     {skill}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
 
-                                    <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6">
-                                        <h4 className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-4">Backend</h4>
+                                    <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
+                                        <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#52745e]">Backend</h4>
                                         <div className="flex flex-wrap gap-2">
                                             {["Node.js", "Express.js", "MongoDB", "PostgreSQL", "REST APIs"].map((skill) => (
-                                                <span key={skill} className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 font-medium">
+                                                <span key={skill} className="rounded-lg border border-[#e5e9e2] bg-[#f8faf6] px-3 py-1.5 text-xs font-medium text-[#59675e] sm:text-sm">
                                                     {skill}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
 
-                                    <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6">
-                                        <h4 className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-4">Tools & Platforms</h4>
+                                    <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
+                                        <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#52745e]">Tools & Platforms</h4>
                                         <div className="flex flex-wrap gap-2">
                                             {["Git", "GitHub", "Cloudinary", "Vercel", "Postman"].map((skill) => (
-                                                <span key={skill} className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 font-medium">
+                                                <span key={skill} className="rounded-lg border border-[#e5e9e2] bg-[#f8faf6] px-3 py-1.5 text-xs font-medium text-[#59675e] sm:text-sm">
                                                     {skill}
                                                 </span>
                                             ))}
                                         </div>
                                     </div>
 
-                                    <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6">
-                                        <h4 className="text-sm font-semibold text-teal-600 uppercase tracking-wide mb-4">Practices</h4>
+                                    <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
+                                        <h4 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#52745e]">Practices</h4>
                                         <div className="flex flex-wrap gap-2">
                                             {["Responsive Design", "RESTful APIs", "Version Control", "Agile", "Code Review"].map((skill) => (
-                                                <span key={skill} className="px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 font-medium">
+                                                <span key={skill} className="rounded-lg border border-[#e5e9e2] bg-[#f8faf6] px-3 py-1.5 text-xs font-medium text-[#59675e] sm:text-sm">
                                                     {skill}
                                                 </span>
                                             ))}
@@ -163,18 +163,18 @@ export default function AboutPage() {
                         </motion.div>
 
                         {/* Right Column - Highlights */}
-                        <motion.div variants={itemVariants} className="space-y-6">
+                        <motion.div variants={itemVariants} className="space-y-4">
                             {/* Experience Card */}
-                            <div className="bg-gradient-to-br from-teal-50 to-white border border-teal-100 rounded-xl p-6 shadow-sm">
+                            <div className="rounded-2xl border border-[#dce5d8] bg-[#eaf0e7] p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 bg-teal-600 rounded-lg flex items-center justify-center">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#47765c]">
                                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-lg font-bold text-gray-900">Experience</h3>
+                                    <h3 className="text-lg font-semibold text-[#20372d]">Experience</h3>
                                 </div>
-                                <ul className="space-y-3 text-sm text-gray-700">
+                                <ul className="space-y-3 text-sm leading-6 text-[#59675e]">
                                     <li className="flex gap-2">
                                         <span className="text-teal-600 font-bold">•</span>
                                         <span>Around 1 year of professional Full Stack Development experience</span>
@@ -198,18 +198,18 @@ export default function AboutPage() {
                             </div>
 
                             {/* Core Values Card */}
-                            <div className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6 shadow-sm">
+                            <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#20372d]">
                                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-lg font-bold text-gray-900">Core Values</h3>
+                                    <h3 className="text-lg font-semibold text-[#20372d]">Core Values</h3>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
                                     {["Clean Code", "User-Centric", "Performance", "Accessibility", "Collaboration", "Continuous Learning"].map((value) => (
-                                        <span key={value} className="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-xs font-medium text-gray-700">
+                                        <span key={value} className="rounded-full border border-[#e1e7df] bg-[#f8faf6] px-3 py-1.5 text-xs font-medium text-[#59675e]">
                                             {value}
                                         </span>
                                     ))}
@@ -217,16 +217,16 @@ export default function AboutPage() {
                             </div>
 
                             {/* Currently Learning Card */}
-                            <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-xl p-6 shadow-sm">
+                            <div className="rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
                                 <div className="flex items-center gap-3 mb-4">
-                                    <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#6f8f76]">
                                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                         </svg>
                                     </div>
-                                    <h3 className="text-lg font-bold text-gray-900">Currently Learning</h3>
+                                    <h3 className="text-lg font-semibold text-[#20372d]">Currently Learning</h3>
                                 </div>
-                                <ul className="space-y-2 text-sm text-gray-700">
+                                <ul className="space-y-2 text-sm leading-6 text-[#59675e]">
                                     <li className="flex gap-2">
                                         <span className="text-blue-600">→</span>
                                         <span>Advanced TypeScript patterns and generics</span>
@@ -257,7 +257,7 @@ export default function AboutPage() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5, duration: 0.6 }}
-                        className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6"
+                        className="mt-14 grid grid-cols-2 gap-4 lg:mt-16 lg:grid-cols-4"
                     >
                         {[
                             { number: "1+", label: "Year Experience" },
@@ -265,9 +265,9 @@ export default function AboutPage() {
                             { number: "10+", label: "Technologies Used" },
                             { number: "Open", label: "To Opportunities" }
                         ].map((stat, index) => (
-                            <div key={index} className="bg-gradient-to-br from-slate-50 to-white border border-gray-200 rounded-xl p-6 text-center">
-                                <div className="text-3xl sm:text-4xl font-bold text-teal-600 mb-2">{stat.number}</div>
-                                <div className="text-sm text-gray-600 font-medium">{stat.label}</div>
+                            <div key={index} className="rounded-2xl border border-[#e1e7df] bg-white p-4 text-center shadow-[0_8px_24px_rgba(27,51,39,0.035)] sm:p-6">
+                                <div className="mb-2 text-3xl font-semibold tracking-tight text-[#47765c] sm:text-4xl">{stat.number}</div>
+                                <div className="text-xs font-medium text-[#68766d] sm:text-sm">{stat.label}</div>
                             </div>
                         ))}
                     </motion.div>
@@ -277,24 +277,24 @@ export default function AboutPage() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.7, duration: 0.6 }}
-                        className="mt-16 bg-gradient-to-r from-teal-600 to-teal-500 rounded-2xl p-8 sm:p-12 text-center"
+                        className="mt-14 rounded-[1.75rem] bg-[#17362d] p-7 text-center shadow-[0_24px_70px_rgba(23,54,45,0.16)] sm:mt-16 sm:p-12"
                     >
-                        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                        <h2 className="mb-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                             Let&apos;s Build Something Amazing Together
                         </h2>
-                        <p className="text-teal-50 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                        <p className="mx-auto mb-8 max-w-2xl text-sm leading-7 text-white/70 sm:text-base">
                             I&apos;m always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <a
                                 href="/project"
-                                className="inline-flex items-center justify-center px-8 py-3.5 bg-white text-teal-600 font-semibold rounded-xl hover:bg-gray-50 transition-colors shadow-lg"
+                                className="inline-flex items-center justify-center rounded-full bg-[#d3f36b] px-7 py-3.5 text-sm font-semibold text-[#17362d] shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#def895]"
                             >
                                 View My Projects
                             </a>
                             <a
                                 href="/contact"
-                                className="inline-flex items-center justify-center px-8 py-3.5 bg-teal-700 text-white font-semibold rounded-xl hover:bg-teal-800 transition-colors border-2 border-white/20"
+                                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
                             >
                                 Get In Touch
                             </a>

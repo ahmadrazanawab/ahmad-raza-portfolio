@@ -1,99 +1,95 @@
-// app/components/Footer.tsx
-
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import Link from "next/link";
 
 const Footer = () => {
     return (
-        <footer className="bg-gray-900 text-white px-6 md:px-16 py-10">
-            <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
-                {/* Left: Logo or Name */}
-                <div className="text-center md:text-left">
-                    <h1 className="text-2xl font-bold text-[#34B7A7]">Ahmad Raza</h1>
-                    <p className="text-sm text-gray-400 mt-1">
-                        Full Stack Developer • MERN + TypeScript
+        <footer className="bg-[#14251f] px-4 py-12 text-[#f3f4ec] sm:px-6 sm:py-14 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+                <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_0.8fr_0.6fr] lg:gap-8">
+                    <div>
+                        <h2 className="text-2xl font-semibold tracking-tight text-white">Ahmad Raza</h2>
+                        <p className="mt-2 text-sm text-[#b2c0b5]">
+                            Full Stack Developer • MERN + TypeScript
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 className="mb-3 text-sm font-semibold text-white">Contact</h3>
+                        <address className="space-y-2 text-sm not-italic leading-6 text-[#b2c0b5]">
+                            <p>📍 Pune, Maharashtra, India</p>
+                            <p>
+                                📧{" "}
+                                <a
+                                    href="mailto:ahmad.raza.dev@gmail.com"
+                                    className="transition-colors hover:text-[#d3f36b]"
+                                >
+                                    ahmadrazanawab@gmail.com
+                                </a>
+                            </p>
+                            <p>
+                                📞{" "}
+                                <a
+                                    href="tel:+919123456789"
+                                    className="transition-colors hover:text-[#d3f36b]"
+                                >
+                                    +91 7870752899
+                                </a>
+                            </p>
+                        </address>
+                    </div>
+
+                    <nav aria-label="Footer navigation">
+                        <ul className="flex flex-col gap-2 text-sm text-[#b2c0b5]">
+                            <li>
+                                <Link href="/" className="transition-colors hover:text-[#d3f36b]">Home</Link>
+                            </li>
+                            <li>
+                                <Link href="/about" className="transition-colors hover:text-[#d3f36b]">About</Link>
+                            </li>
+                            <li>
+                                <Link href="/project" className="transition-colors hover:text-[#d3f36b]">Projects</Link>
+                            </li>
+                            <li>
+                                <Link href="/contact" className="transition-colors hover:text-[#d3f36b]">Contact</Link>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div className="flex items-start gap-3">
+                        <a
+                            href="https://github.com/ahmadrazanawab"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#c5d0c7] transition-all hover:-translate-y-0.5 hover:border-[#d3f36b]/50 hover:text-[#d3f36b]"
+                        >
+                            <FaGithub />
+                        </a>
+                        <a
+                            href="https://linkedin.com/in/yourprofile"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="LinkedIn"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#c5d0c7] transition-all hover:-translate-y-0.5 hover:border-[#d3f36b]/50 hover:text-[#d3f36b]"
+                        >
+                            <FaLinkedin />
+                        </a>
+                        <a
+                            href="mailto:your.email@example.com"
+                            aria-label="Email"
+                            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#c5d0c7] transition-all hover:-translate-y-0.5 hover:border-[#d3f36b]/50 hover:text-[#d3f36b]"
+                        >
+                            <FaEnvelope />
+                        </a>
+                    </div>
+                </div>
+
+                <div className="pt-6 text-center text-xs text-[#8fa095] sm:text-sm">
+                    <p>
+                        &copy; {new Date().getFullYear()}{" "}
+                        <span className="font-medium text-[#d3f36b]">Ahmad Raza</span>. All rights reserved.
                     </p>
                 </div>
-                <div>
-                    <h4 className="text-xl text-center md:text-start ml-2 font-semibold text-white mb-2">Contact</h4>
-                    <address className="not-italic text-sm text-gray-400 leading-relaxed space-y-1">
-                        <p>📍 Pune, Maharashtra, India</p>
-                        <p>
-                            📧{" "}
-                            <a
-                                href="mailto:ahmad.raza.dev@gmail.com"
-                                className="hover:text-[#34B7A7] transition"
-                            >
-                                ahmadrazanawab@gmail.com
-                            </a>
-                        </p>
-                        <p>
-                            📞{" "}
-                            <a
-                                href="tel:+919123456789"
-                                className="hover:text-[#34B7A7] transition"
-                            >
-                                +91 7870752899
-                            </a>
-                        </p>
-                    </address>
-                </div>
-
-
-                {/* Center: Nav Links */}
-                <ul className="flex flex-wrap gap-4 justify-center text-sm text-gray-300">
-                    <li>
-                        <Link href="/" className="hover:text-[#34B7A7] transition">
-                            Home
-                        </Link>
-                    </li>
-                    <li>
-                        <Link href="/about" className="hover:text-[#34B7A7] transition">
-                            About
-                        </Link>
-                    </li>
-                    <li>
-                        <Link href="/project" className="hover:text-[#34B7A7] transition">
-                            Projects
-                        </Link>
-                    </li>
-                    <li>
-                        <Link href="/contact" className="hover:text-[#34B7A7] transition">
-                            Contact
-                        </Link>
-                    </li>
-                </ul>
-
-                {/* Right: Social Icons */}
-                <div className="flex gap-5 text-xl md:text-2xl justify-center">
-                    <a
-                        href="https://github.com/ahmadrazanawab"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#34B7A7] transition"
-                    >
-                        <FaGithub />
-                    </a>
-                    <a
-                        href="https://linkedin.com/in/yourprofile"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-[#34B7A7] transition"
-                    >
-                        <FaLinkedin />
-                    </a>
-                    <a
-                        href="mailto:your.email@example.com"
-                        className="hover:text-[#34B7A7] transition"
-                    >
-                        <FaEnvelope />
-                    </a>
-                </div>
-            </div>
-
-            {/* Bottom: Copyright */}
-            <div className="text-center mt-8 border-t-2 border-gray-700 text-xs text-gray-500">
-                <h4 className="mt-4 md:text-lg"> &copy; {new Date().getFullYear()} <span className="text-[#34B7A7]">Ahmad Raza</span>. All rights reserved.</h4>
             </div>
         </footer>
     );

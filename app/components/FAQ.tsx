@@ -54,7 +54,7 @@ export default function FAQSection() {
     };
 
     return (
-        <section className="relative w-full bg-gradient-to-b from-white via-blue-50/30 to-white px-4 sm:px-6 py-16 sm:py-20 md:py-24 overflow-hidden">
+        <section className="relative w-full overflow-hidden bg-[#f7f8f4] px-4 py-20 sm:px-6 sm:py-24 lg:py-28">
             {/* Background Elements */}
             <div className="pointer-events-none absolute inset-0 -z-10">
                 <div className="absolute top-20 right-1/3 w-72 h-72 bg-teal-200/20 rounded-full blur-3xl" />
@@ -63,35 +63,35 @@ export default function FAQSection() {
 
             <div className="max-w-4xl mx-auto relative z-10">
                 {/* Header */}
-                <div className="text-center mb-16 sm:mb-20">
+                <div className="mb-12 text-center sm:mb-16">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-2 mb-6">
                         <div className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
-                        <span className="text-xs sm:text-sm font-semibold text-teal-600 uppercase tracking-widest">
+                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#52745e] sm:text-sm">
                             Got Questions?
                         </span>
                     </div>
 
                     {/* Heading */}
-                    <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 mb-6 leading-tight">
-                        Frequently Asked <span className="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Questions</span>
+                    <h2 className="mb-5 text-4xl font-semibold leading-tight tracking-tight text-[#172a24] sm:text-5xl md:text-6xl">
+                        Frequently Asked <span className="font-serif font-medium italic text-[#47765c]">Questions</span>
                     </h2>
 
                     {/* Accent Line */}
-                    <div className="h-1.5 w-16 bg-gradient-to-r from-teal-500 to-cyan-500 mx-auto rounded-full mb-6" />
+                    <div className="mx-auto mb-6 h-px w-16 bg-[#96ae98]" />
 
                     {/* Description */}
-                    <p className="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                    <p className="mx-auto max-w-2xl text-sm leading-7 text-[#68766d] sm:text-base">
                         Quick answers to common questions recruiters and collaborators often ask about my experience and expertise.
                     </p>
                 </div>
 
                 {/* FAQ Items */}
-                <div className="space-y-3 sm:space-y-4">
+                <div className="space-y-3">
                     {faqData.map((item, index) => (
                         <div
                             key={index}
-                            className="group relative rounded-2xl border border-gray-200 bg-white hover:border-teal-300 transition-all duration-300 shadow-sm hover:shadow-md overflow-hidden"
+                            className="group relative overflow-hidden rounded-2xl border border-[#e1e7df] bg-white shadow-[0_8px_24px_rgba(27,51,39,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c5d5c7] hover:shadow-[0_14px_32px_rgba(27,51,39,0.08)]"
                         >
                             {/* Gradient overlay on hover */}
                             <div className="absolute inset-0 bg-gradient-to-r from-teal-500/0 to-cyan-500/0 group-hover:from-teal-500/5 group-hover:to-cyan-500/5 transition-all duration-300 -z-10" />
@@ -99,35 +99,39 @@ export default function FAQSection() {
                             {/* Question Button */}
                             <button
                                 onClick={() => toggleFAQ(index)}
-                                className="w-full flex items-center justify-between gap-4 p-5 sm:p-6 text-left hover:bg-gray-50/50 transition-colors duration-300"
+                                type="button"
+                                aria-expanded={openIndex === index}
+                                aria-controls={`faq-answer-${index}`}
+                                className="flex w-full items-center justify-between gap-4 p-5 text-left transition-colors duration-300 hover:bg-[#fbfcf9] sm:p-6"
                             >
                                 <div className="flex items-start gap-4 flex-1">
-                                    <div className={`w-6 h-6 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${openIndex === index
-                                        ? "bg-gradient-to-br from-teal-500 to-cyan-500"
-                                        : "bg-gray-100 group-hover:bg-teal-50"
+                                    <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${openIndex === index
+                                        ? "bg-[#17362d]"
+                                        : "bg-[#edf2eb] group-hover:bg-[#e2ecdf]"
                                         }`}>
-                                        <MessageCircle className={`w-4 h-4 transition-colors duration-300 ${openIndex === index ? "text-white" : "text-gray-600 group-hover:text-teal-600"
+                                        <MessageCircle className={`h-4 w-4 transition-colors duration-300 ${openIndex === index ? "text-[#d3f36b]" : "text-[#617367] group-hover:text-[#315d49]"
                                             }`} />
                                     </div>
-                                    <span className="text-base sm:text-lg font-semibold text-gray-900 group-hover:text-teal-700 transition-colors duration-300">
+                                    <span className="text-left text-sm font-semibold leading-6 text-[#20372d] transition-colors duration-300 group-hover:text-[#315d49] sm:text-base">
                                         {item.question}
                                     </span>
                                 </div>
                                 <ChevronDown
-                                    className={`w-5 h-5 sm:w-6 sm:h-6 text-gray-400 transition-all duration-300 flex-shrink-0 ${openIndex === index ? "rotate-180 text-teal-500" : "group-hover:text-teal-400"
+                                    className={`h-5 w-5 shrink-0 text-[#839087] transition-all duration-300 ${openIndex === index ? "rotate-180 text-[#47765c]" : "group-hover:text-[#47765c]"
                                         }`}
                                 />
                             </button>
 
                             {/* Answer */}
                             <div
+                                id={`faq-answer-${index}`}
                                 className={`overflow-hidden transition-all duration-300 ease-in-out ${openIndex === index ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
                                     }`}
                             >
-                                <div className="px-5 sm:px-6 pb-5 sm:pb-6 border-t border-gray-200/50 bg-gradient-to-b from-white to-gray-50/50">
+                                <div className="border-t border-[#e8ece6] bg-[#fbfcf9] px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
                                     <div className="flex gap-4">
-                                        <div className="w-1 bg-gradient-to-b from-teal-500 to-cyan-500 rounded-full flex-shrink-0" />
-                                        <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                                        <div className="w-px shrink-0 bg-[#94b19a]" />
+                                        <p className="text-sm leading-7 text-[#59675e] sm:text-base">
                                             {item.answer}
                                         </p>
                                     </div>
@@ -139,22 +143,22 @@ export default function FAQSection() {
             </div>
 
             {/* Bottom CTA */}
-            <div className="mt-16 sm:mt-20  w-full text-center p-8 sm:p-10 rounded-2xl bg-gradient-to-br from-teal-50 to-cyan-50 border border-teal-200/50">
-                <div className="flex justify-center mb-4">
-                    <Lightbulb className="w-8 h-8 text-teal-600" />
+            <div className="mt-14 w-full rounded-[1.75rem] border border-[#dce5d8] bg-[#eaf0e7] p-7 text-center sm:mt-16 sm:p-10">
+                <div className="mb-4 flex justify-center">
+                    <Lightbulb className="h-8 w-8 text-[#47765c]" />
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-3">
+                <h3 className="mb-3 text-xl font-semibold tracking-tight text-[#20372d] sm:text-2xl">
                     Still have questions?
                 </h3>
-                <p className="text-gray-700 mb-6 max-w-xl mx-auto">
+                <p className="mx-auto mb-6 max-w-xl text-sm leading-7 text-[#59675e] sm:text-base">
                     Feel free to reach out to me directly. I&apos;d love to discuss opportunities and answer any questions you might have.
                 </p>
                 <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 text-white font-semibold shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#17362d] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#245342] hover:shadow-md sm:px-8 sm:py-3.5"
                 >
                     Get In Touch
-                    <ChevronDown className="w-4 h-4 rotate-180" />
+                    <ChevronDown className="h-4 w-4 rotate-180" />
                 </Link>
             </div>
         </section>

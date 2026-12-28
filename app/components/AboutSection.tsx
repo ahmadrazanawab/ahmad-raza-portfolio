@@ -123,23 +123,23 @@ export default function AboutSection() {
         },
     ];
     return (
-        <section className="relative w-full bg-slate-50 px-4 sm:px-6 py-16 sm:py-20 md:py-6">
-            <div className="max-w-6xl mx-auto">
+        <section className="relative w-full bg-white px-4 py-20 sm:px-6 sm:py-24 lg:py-28">
+            <div className="mx-auto max-w-6xl">
                 {/* Header */}
-                <div className="text-center mb-16">
-                    <span className="text-sm font-semibold text-cyan-600 uppercase tracking-widest">
+                <div className="mb-14 text-center sm:mb-16">
+                    <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#52745e] sm:text-sm">
                         Know me better
                     </span>
-                    <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mt-3">
-                        About <span className="text-cyan-600">Me</span>
+                    <h2 className="mt-3 text-4xl font-semibold tracking-tight text-[#172a24] sm:text-5xl">
+                        About <span className="font-serif font-medium italic text-[#47765c]">Me</span>
                     </h2>
-                    <div className="h-1 w-16 bg-cyan-600 mx-auto mt-4 rounded-full" />
+                    <div className="mx-auto mt-5 h-px w-16 bg-[#96ae98]" />
                 </div>
 
                 {/* Content */}
-                <div className="grid lg:grid-cols-3 gap-8 mb-16">
+                <div className="mb-16 grid gap-6 lg:grid-cols-3 lg:gap-8">
                     {/* Left */}
-                    <div className="lg:col-span-2 space-y-6">
+                    <div className="space-y-4 lg:col-span-2">
                         {[
                             {
                                 icon: Lightbulb,
@@ -205,17 +205,19 @@ export default function AboutSection() {
                             return (
                                 <div
                                     key={i}
-                                    className="flex gap-4 p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition"
+                                    className="flex gap-4 rounded-2xl border border-[#e1e7df] bg-[#fbfcf9] p-5 shadow-[0_8px_24px_rgba(27,51,39,0.035)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c5d5c7] hover:shadow-[0_14px_32px_rgba(27,51,39,0.08)] sm:p-6"
                                 >
-                                    <Icon className="w-6 h-6 text-cyan-600 mt-1" />
-                                    <p className="text-slate-700 leading-relaxed">{item.text}</p>
+                                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e8efe7]">
+                                        <Icon className="h-5 w-5 text-[#47765c]" />
+                                    </span>
+                                    <p className="text-sm leading-7 text-[#59675e] sm:text-base">{item.text}</p>
                                 </div>
                             );
                         })}
                     </div>
 
                     {/* Right Highlights */}
-                    <div className="space-y-5">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                         {highlights.map((item) => {
                             const Icon = item.icon;
                             return (
@@ -223,21 +225,21 @@ export default function AboutSection() {
                                     key={item.id}
                                     onMouseEnter={() => setHoveredCard(item.id)}
                                     onMouseLeave={() => setHoveredCard(null)}
-                                    className="relative p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-lg transition hover:scale-[1.02]"
+                                    className="group relative overflow-hidden rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c5d5c7] hover:shadow-[0_18px_38px_rgba(27,51,39,0.1)] sm:p-6"
                                 >
                                     <div
-                                        className={`w-12 h-12 mb-4 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center`}
+                                        className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} shadow-sm`}
                                     >
-                                        <Icon className="w-6 h-6 text-white" />
+                                        <Icon className="h-5 w-5 text-white" />
                                     </div>
 
-                                    <h3 className="text-lg font-bold text-slate-900 mb-2">
+                                    <h3 className="mb-2 text-base font-semibold tracking-tight text-[#20372d] sm:text-lg">
                                         {item.title}
                                     </h3>
-                                    <p className="text-slate-600 text-sm">{item.desc}</p>
+                                    <p className="text-sm leading-6 text-[#68766d]">{item.desc}</p>
 
                                     <div
-                                        className={`absolute bottom-0 left-0 h-1 bg-gradient-to-r ${item.color} transition-all`}
+                                        className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r ${item.color} transition-all duration-300`}
                                         style={{ width: hoveredCard === item.id ? "100%" : "0%" }}
                                     />
                                 </div>
@@ -247,23 +249,23 @@ export default function AboutSection() {
                 </div>
 
                 {/* Skills */}
-                <div className="border-t border-slate-200 pt-14">
-                    <h3 className="text-2xl font-bold text-slate-900 text-center mb-10">
+                <div className="border-t border-[#e1e7df] pt-12 sm:pt-14">
+                    <h3 className="mb-9 text-center text-2xl font-semibold tracking-tight text-[#20372d] sm:mb-10">
                         Technical Skills
                     </h3>
 
-                    <div className="grid sm:grid-cols-3 gap-6">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {skills.map((group, i) => (
                             <div
                                 key={i}
-                                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition"
+                                className="rounded-2xl border border-[#e1e7df] bg-[#fbfcf9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#c5d5c7] hover:shadow-[0_14px_32px_rgba(27,51,39,0.07)] sm:p-6"
                             >
-                                <h4 className="font-bold text-slate-900 mb-4">{group.category}</h4>
+                                <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-[#365642]">{group.category}</h4>
                                 <div className="flex flex-wrap gap-2">
                                     {group.items.map((skill) => (
                                         <span
                                             key={skill}
-                                            className="px-3 py-1.5 rounded-lg text-sm bg-slate-100 text-slate-700 hover:bg-cyan-100 hover:text-cyan-700 transition"
+                                            className="rounded-lg border border-[#e5e9e2] bg-white px-3 py-1.5 text-xs font-medium text-[#59675e] transition-colors hover:border-[#b8cdbb] hover:bg-[#edf3eb] hover:text-[#315d49] sm:text-sm"
                                         >
                                             {skill}
                                         </span>

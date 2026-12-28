@@ -2,11 +2,9 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, type Variants } from 'framer-motion'
 import {
-    ExternalLink,
     Github,
-    Briefcase,
     Code2,
     ArrowUpRight,
     Zap,
@@ -96,9 +94,9 @@ const projects: Project[] = [
 ]
 
 const categoryColors: Record<string, { bg: string; border: string; text: string }> = {
-    Personal: { bg: 'bg-blue-50', border: 'border-blue-200', text: 'text-blue-700' },
-    Client: { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-700' },
-    Company: { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-purple-700' },
+    Personal: { bg: 'bg-[#edf1e9]', border: 'border-[#d5dfd1]', text: 'text-[#49654f]' },
+    Client: { bg: 'bg-[#eaf2ed]', border: 'border-[#d0e0d4]', text: 'text-[#426b52]' },
+    Company: { bg: 'bg-[#efeee6]', border: 'border-[#dfddce]', text: 'text-[#686346]' },
 }
 
 export default function ProjectsSection() {
@@ -120,7 +118,7 @@ export default function ProjectsSection() {
         },
     }
 
-    const itemVariants = {
+    const itemVariants: Variants = {
         hidden: { opacity: 0, y: 20 },
         visible: {
             opacity: 1,
@@ -130,45 +128,49 @@ export default function ProjectsSection() {
     }
 
     return (
-        <section className="relative mt-6 w-full bg-gradient-to-b from-white via-slate-50 to-white py-16 md:py-24 lg:py-32 overflow-hidden">
+        <section className="relative w-full overflow-hidden bg-[#f7f8f4] px-4 pb-20 pt-28 sm:px-6 sm:pb-24 sm:pt-32 lg:px-8 lg:pb-28">
             {/* Background decorations */}
-            <div className="absolute inset-0 pointer-events-none">
+            <div className="pointer-events-none absolute inset-0">
                 <motion.div
-                    animate={{ opacity: [0.3, 0.6, 0.3] }}
-                    transition={{ duration: 8, repeat: Infinity }}
-                    className="absolute top-40 right-1/4 h-80 w-80 rounded-full bg-emerald-100 blur-3xl"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 0.55 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2 }}
+                    className="absolute right-1/4 top-40 h-80 w-80 rounded-full bg-[#dce9d8] blur-3xl"
                 />
                 <motion.div
-                    animate={{ opacity: [0.3, 0.5, 0.3] }}
-                    transition={{ duration: 10, repeat: Infinity, delay: 0.5 }}
-                    className="absolute bottom-32 left-1/3 h-96 w-96 rounded-full bg-blue-100 blur-3xl"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 0.45 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.2, delay: 0.2 }}
+                    className="absolute bottom-32 left-1/3 h-96 w-96 rounded-full bg-[#e8e8d9] blur-3xl"
                 />
             </div>
 
-            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="relative mx-auto max-w-7xl">
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ duration: 0.6 }}
-                    className="mb-14 text-center"
+                    className="mb-12 text-center sm:mb-14"
                 >
-                    <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 mb-6">
-                        <Zap size={16} className="text-emerald-600" />
-                        <span className="text-xs sm:text-sm font-semibold text-emerald-700">
+                    <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#d6e0d4] bg-white/70 px-4 py-2">
+                        <Zap size={16} className="text-[#52745e]" />
+                        <span className="text-xs font-semibold text-[#52745e] sm:text-sm">
                             My Work
                         </span>
                     </div>
 
-                    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-4">
+                    <h2 className="mb-4 text-4xl font-semibold tracking-tight text-[#172a24] sm:text-5xl lg:text-6xl">
                         🚀 Projects &{' '}
-                        <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
+                        <span className="font-serif font-medium italic text-[#47765c]">
                             Work
                         </span>
                     </h2>
 
-                    <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    <p className="mx-auto max-w-2xl text-sm leading-7 text-[#68766d] sm:text-base">
                         A curated collection of personal projects, client work, and company websites built
                         with modern full-stack technologies.
                     </p>
@@ -180,15 +182,16 @@ export default function ProjectsSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2 }}
-                    className="flex flex-wrap justify-center gap-3 mb-14"
+                    className="mb-12 flex flex-wrap justify-center gap-2.5 sm:mb-14"
                 >
                     {(['All', 'Personal', 'Client', 'Company'] as const).map((category) => (
                         <button
                             key={category}
                             onClick={() => setSelectedCategory(category)}
-                            className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 border-2 ${selectedCategory === category
-                                ? 'border-emerald-500 bg-emerald-500 text-white shadow-lg'
-                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                            aria-pressed={selectedCategory === category}
+                            className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-200 ${selectedCategory === category
+                                ? 'border-[#17362d] bg-[#17362d] text-white shadow-sm'
+                                : 'border-[#dce3da] bg-white/70 text-[#59675e] hover:border-[#9bb8a1] hover:bg-white hover:text-[#17362d]'
                                 }`}
                         >
                             {category}
@@ -204,62 +207,59 @@ export default function ProjectsSection() {
                         animate="visible"
                         exit="hidden"
                         key={selectedCategory}
-                        className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                        className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
                     >
-                        {filteredProjects.map((project, index) => {
+                        {filteredProjects.map((project) => {
                             const colors = categoryColors[project.category]
 
                             return (
                                 <motion.div
                                     key={project.title}
-                                    variants={itemVariants as any}
+                                    variants={itemVariants}
                                     className="group relative h-full"
                                 >
                                     {/* Glow effect */}
-                                    <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-emerald-400 to-blue-400 opacity-0 group-hover:opacity-10 blur-xl transition-all duration-300" />
+                                    <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-[#9fbf91] to-[#b4c4a0] opacity-0 blur-xl transition-all duration-300 group-hover:opacity-25" />
 
                                     {/* Card */}
-                                    <div className="relative h-full rounded-2xl border-2 border-slate-200 bg-white p-6 sm:p-8 hover:shadow-xl transition-all duration-300 flex flex-col">
+                                    <div className="relative flex h-full flex-col rounded-2xl border border-[#e1e7df] bg-white p-5 shadow-[0_8px_24px_rgba(27,51,39,0.04)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-[#c5d5c7] group-hover:shadow-[0_20px_40px_rgba(27,51,39,0.1)] sm:p-7">
                                         {/* Featured Badge */}
                                         {project.featured && (
                                             <motion.div
-                                                animate={{ y: [0, -5, 0] }}
-                                                transition={{ duration: 2, repeat: Infinity }}
-                                                className="absolute -top-3 right-6 inline-flex items-center gap-1 rounded-full bg-yellow-100 border border-yellow-300 px-3 py-1 text-xs font-bold text-yellow-700"
+                                                className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full border border-[#d7dfb4] bg-[#f0f3db] px-3 py-1 text-xs font-semibold text-[#5f673e]"
                                             >
                                                 ⭐ Featured
                                             </motion.div>
                                         )}
 
                                         {/* Header */}
-                                        <div className="mb-6 flex items-start justify-between">
-                                            <div className="flex items-start gap-3 flex-1">
-                                                <span className="text-3xl mt-1">{project.icon}</span>
-                                                <div className="flex-1 min-w-0">
-                                                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+                                        <div className="mb-5 flex items-start justify-between gap-2">
+                                            <div className="flex min-w-0 flex-1 items-start gap-3">
+                                                <span className="mt-0.5 text-2xl sm:text-3xl">{project.icon}</span>
+                                                <div className="min-w-0 flex-1">
+                                                    <h3 className="text-base font-semibold leading-snug tracking-tight text-[#20372d] sm:text-lg">
                                                         {project.title}
                                                     </h3>
                                                 </div>
                                             </div>
                                             <div
-                                                className={`rounded-full border-2 px-3 py-1.5 text-xs font-bold whitespace-nowrap ml-2 ${colors.bg} ${colors.border} ${colors.text}`}
+                                                className={`ml-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${colors.bg} ${colors.border} ${colors.text}`}
                                             >
                                                 {project.category}
                                             </div>
                                         </div>
 
                                         {/* Description */}
-                                        <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-1">
+                                        <p className="mb-5 flex-1 text-sm leading-6 text-[#68766d]">
                                             {project.description}
                                         </p>
 
                                         {/* Tech Stack */}
-                                        <div className="mb-6 flex flex-wrap gap-2">
+                                        <div className="mb-5 flex flex-wrap gap-1.5">
                                             {project.tech.map((tech) => (
                                                 <motion.span
                                                     key={tech}
-                                                    whileHover={{ scale: 1.05 }}
-                                                    className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 border border-slate-200"
+                                                    className="rounded-md border border-[#e5e9e2] bg-[#f7f8f4] px-2.5 py-1.5 text-[11px] font-medium text-[#59675e]"
                                                 >
                                                     {tech}
                                                 </motion.span>
@@ -267,12 +267,12 @@ export default function ProjectsSection() {
                                         </div>
 
                                         {/* Links */}
-                                        <div className="flex items-center gap-4 pt-4 border-t border-slate-100">
+                                        <div className="flex items-center gap-5 border-t border-[#edf0eb] pt-4">
                                             <Link
                                                 href={project.liveLink}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="group/link inline-flex items-center gap-2 text-sm font-bold text-emerald-600 hover:text-emerald-700 transition-colors"
+                                                className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#426b52] transition-colors hover:text-[#17362d]"
                                             >
                                                 Live Demo
                                                 <ArrowUpRight
@@ -286,7 +286,7 @@ export default function ProjectsSection() {
                                                     href={project.githubLink}
                                                     target="_blank"
                                                     rel="noopener noreferrer"
-                                                    className="group/link inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors"
+                                                    className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#68766d] transition-colors hover:text-[#20372d]"
                                                 >
                                                     Code
                                                     <Github
@@ -308,10 +308,10 @@ export default function ProjectsSection() {
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className="text-center py-12"
+                        className="py-12 text-center"
                     >
-                        <Code2 size={48} className="mx-auto text-slate-300 mb-4" />
-                        <p className="text-slate-600">No projects found in this category.</p>
+                        <Code2 size={48} className="mx-auto mb-4 text-[#a3b0a5]" />
+                        <p className="text-[#68766d]">No projects found in this category.</p>
                     </motion.div>
                 )}
             </div>

@@ -135,3 +135,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Contact Message Storage
+
+Contact submissions are stored locally in `data/messages.json`. The file is created when needed and is excluded from Git because it can contain personal information.
+
+This filesystem storage is intended for local development only. Vercel serverless functions do not provide reliable persistent or shared local files; use a persistent storage provider before deploying contact storage there.
+
+If an unclean shutdown leaves `data/messages.json.lock`, confirm no application process is writing messages before removing the stale lock.
+
+The admin dashboard is protected by a signed, HTTP-only session cookie. Configure `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET` in the private `.env.local` file before signing in. The password is plain text in that private environment file; never expose it to client code or commit it.
+
+Email replies are unavailable until an email provider is configured.
