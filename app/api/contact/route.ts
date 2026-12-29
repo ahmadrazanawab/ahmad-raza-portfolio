@@ -5,19 +5,24 @@ import { contactSchema } from "../validate-schema/contact-validate";
 
 export const runtime = "nodejs";
 
+const noStoreHeaders = { "Cache-Control": "no-store, max-age=0" };
+
 export async function GET() {
     if (!(await isAdminAuthenticated())) {
-        return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 401 });
+        return NextResponse.json(
+            { success: false, error: "Unauthorized." },
+            { status: 401, headers: noStoreHeaders },
+        );
     }
 
     try {
         const messages = await listMessages();
-        return NextResponse.json({ success: true, data: messages });
+        return NextResponse.json({ success: true, data: messages }, { headers: noStoreHeaders });
     } catch (error) {
         console.error("CONTACT LIST ERROR:", error);
         return NextResponse.json(
             { success: false, error: "Unable to load contact messages." },
-            { status: 500 },
+            { status: 500, headers: noStoreHeaders },
         );
     }
 }

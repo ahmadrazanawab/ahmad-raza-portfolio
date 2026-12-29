@@ -7,11 +7,15 @@ import { contactSchema } from "../../validate-schema/contact-validate";
 export const runtime = "nodejs";
 
 const idSchema = z.string().uuid();
+const noStoreHeaders = { "Cache-Control": "no-store, max-age=0" };
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 function unauthorized() {
-    return NextResponse.json({ success: false, error: "Unauthorized." }, { status: 401 });
+    return NextResponse.json(
+        { success: false, error: "Unauthorized." },
+        { status: 401, headers: noStoreHeaders },
+    );
 }
 
 async function getAuthorizedId(context: RouteContext) {
@@ -41,12 +45,18 @@ export async function GET(_request: Request, context: RouteContext) {
     try {
         const message = await getMessageById(authorized.id);
         if (!message) {
-            return NextResponse.json({ success: false, error: "Message not found." }, { status: 404 });
+            return NextResponse.json(
+                { success: false, error: "Message not found." },
+                { status: 404, headers: noStoreHeaders },
+            );
         }
-        return NextResponse.json({ success: true, data: message });
+        return NextResponse.json({ success: true, data: message }, { headers: noStoreHeaders });
     } catch (error) {
         console.error("CONTACT READ ERROR:", error);
-        return NextResponse.json({ success: false, error: "Unable to load the contact message." }, { status: 500 });
+        return NextResponse.json(
+            { success: false, error: "Unable to load the contact message." },
+            { status: 500, headers: noStoreHeaders },
+        );
     }
 }
 
@@ -83,6 +93,7 @@ export async function PATCH(request: Request, context: RouteContext) {
         return NextResponse.json({ success: true, data: message });
     } catch (error) {
         if (error instanceof ContactStoreError && error.code === "CORRUPT_FILE") {
+            console.error("CONTACT STORE ERROR:", error);
             return NextResponse.json({ success: false, error: "Contact message storage requires repair." }, { status: 500 });
         }
         console.error("CONTACT UPDATE ERROR:", error);
@@ -104,6 +115,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
         return NextResponse.json({ success: true, data: message });
     } catch (error) {
         if (error instanceof ContactStoreError && error.code === "CORRUPT_FILE") {
+            console.error("CONTACT STORE ERROR:", error);
             return NextResponse.json({ success: false, error: "Contact message storage requires repair." }, { status: 500 });
         }
         console.error("CONTACT DELETE ERROR:", error);
