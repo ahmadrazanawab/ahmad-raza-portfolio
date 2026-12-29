@@ -35,9 +35,9 @@ yarn-error.log*
 !.env.example
 
 # local contact messages and storage transaction files
-/data/messages.json
-/data/messages.json.lock
-/data/messages.*.tmp
+# /data/messages.json
+# /data/messages.json.lock
+# /data/messages.*.tmp
 
 # vercel
 .vercel
